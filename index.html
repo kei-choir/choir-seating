@@ -32,7 +32,7 @@ button{cursor:pointer}
 <style>
 .top{background:var(--curtain);color:#fff3f5;padding-block:clamp(20px,3vw,34px)}
 .top h1{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:.02em}
-.top p{margin:.4em 0 0;max-width:62ch;color:#f6d6de;font-size:15px}
+.top p{margin:.4em 0 0;max-width:72ch;color:#f6d6de;font-size:15px}
 </style>
 <header class="band top"><div class="wrap">
   <h1>合唱 ステージ並び順メーカー</h1>
@@ -40,11 +40,13 @@ button{cursor:pointer}
 </div></header>
 
 <style>
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
-@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.leftcol{display:grid;gap:20px;align-content:start}
+@media(min-width:981px){.leftcol{position:sticky;top:16px}}
+@media(max-width:980px){.main{grid-template-columns:minmax(0,1fr)}.leftcol{display:contents}.listcard{order:3}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px}
 .stagecard{padding:16px 16px 12px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
 .stats{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
@@ -80,6 +82,7 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
 .empty{padding:60px 16px;text-align:center;color:var(--mute)}
 </style>
 <main class="band"><div class="wrap main">
+<div class="leftcol">
 <section class="card stagecard" aria-label="配置図">
   <div class="bar">
     <div class="stats" id="stats"></div>
@@ -90,8 +93,25 @@ body.dragging{cursor:grabbing;user-select:none;-webkit-user-select:none}
   <div class="stagebox" id="stage"></div>
   <p class="jpgmsg" id="jpgmsg" aria-live="polite"></p>
   <div class="info" id="info"></div>
-  <p class="note" id="samplenote" hidden>表示中のメンバーはサンプルです。右の「メンバー」に自分の団のリストを貼り付けてください。</p>
+  <p class="note" id="samplenote" hidden>表示中のメンバーはサンプルです。「メンバー」欄に自分の団のリストを貼り付けてください。</p>
 </section>
+<style>
+.listcard{padding:16px 18px 8px}.listcard h2{font-size:20px}
+.listhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:14px}
+.rowline{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.rowline>b{font-size:15px;padding-top:4px;white-space:nowrap}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.nm{display:inline-flex;gap:6px;align-items:center;padding:3px 10px 3px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:14.5px;white-space:nowrap}
+.copied{font-size:13.5px;color:var(--mute)}
+</style>
+<section class="card listcard" aria-label="列ごとの並び">
+  <div class="listhead">
+    <div><h2>列ごとの並び</h2><p class="note" style="margin:4px 0 0">後ろの列から。各列は客席から見て左（下手）→右（上手）。</p></div>
+    <div class="btns" style="align-items:center"><span class="copied" id="copied" aria-live="polite"></span><button class="btn" id="copy" type="button">表としてコピー</button></div>
+  </div>
+  <div id="list"></div>
+</section>
+</div>
 
 <style>
 .panel{padding:18px;display:grid;gap:20px}
@@ -167,22 +187,7 @@ textarea.inp{min-height:260px;resize:vertical;line-height:1.5;font-size:15px}
 </aside>
 </div></main>
 
-<style>
-.list h2{font-size:clamp(22px,3vw,28px)}
-.listhead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:14px}
-.rowline{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.rowline>b{font-size:15px;padding-top:4px;white-space:nowrap}
-.names{display:flex;flex-wrap:wrap;gap:6px}
-.nm{display:inline-flex;gap:6px;align-items:center;padding:3px 10px 3px 8px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:14.5px;white-space:nowrap}
-.copied{font-size:13.5px;color:var(--mute)}
-</style>
-<section class="band list" style="padding-top:0"><div class="wrap">
-  <div class="listhead">
-    <div><h2>列ごとの並び</h2><p class="note" style="margin:4px 0 0">後ろの列から。各列は客席から見て左（下手）→右（上手）。</p></div>
-    <div class="btns" style="align-items:center"><span class="copied" id="copied" aria-live="polite"></span><button class="btn" id="copy" type="button">表としてコピー</button></div>
-  </div>
-  <div id="list"></div>
-</div></section>
+
 
 <script>
 {
